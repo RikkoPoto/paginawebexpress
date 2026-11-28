@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InfoTech | Ingeniería de Software & Infraestructura Digital</title>
+    <meta name="description" content="Impulsamos tu infraestructura digital con software de alto rendimiento, automatización de procesos y soporte TI empresarial.">
+    
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            cyan: '#06b6d4',
+                            blue: '#3b82f6',
+                            dark: '#020617',
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-slate-200 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
+
+    <!-- Fondo ambiental con cuadrícula sutil y resplandores -->
+    <div class="fixed inset-0 z-0 pointer-events-none">
+        <div class="absolute inset-0 bg-grid-pattern bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+        <div class="absolute -top-40 left-1/4 w-[520px] h-[520px] bg-cyan-500/10 rounded-full blur-[120px]"></div>
+        <div class="absolute top-20 right-1/4 w-[480px] h-[480px] bg-blue-600/10 rounded-full blur-[120px]"></div>
+    </div>
+
+    <!-- 1. NAVBAR FIJO SUPERIOR -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur-xl border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+            
+            <!-- Logo InfoTech -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 p-[1px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-400/40 transition-all">
+                    <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
+                        <!-- Icono geométrico minimalista -->
+                        <svg class="w-5 h-5 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                        </svg>
+                    </div>
+                </div>
+                <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                    Info<span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">Tech</span>
+                </span>
+            </a>
+
+            <!-- Enlaces de Navegación (Desktop) -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
+                <a href="#servicios" class="hover:text-white transition-colors py-2">Servicios</a>
+                <a href="#soluciones" class="hover:text-white transition-colors py-2">Soluciones</a>
+                <a href="#proceso" class="hover:text-white transition-colors py-2">Proceso</a>
+                <a href="#contacto" class="hover:text-white transition-colors py-2">Contacto</a>
+            </nav>
+
+            <!-- Botón CTA Destacado -->
+            <div class="hidden md:flex items-center gap-4">
+                <a href="#contacto" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all active:scale-[0.98]">
+                    <span>Iniciar Proyecto</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                </a>
+            </div>
+
+            <!-- Botón Menú Móvil -->
+            <button id="mobile-menu-btn" aria-label="Abrir menú" class="md:hidden p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-slate-900/95 backdrop-blur-xl border-b border-slate-800 px-6 py-5 space-y-3">
+            <a href="#servicios" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Servicios</a>
+            <a href="#soluciones" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Soluciones</a>
+            <a href="#proceso" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Proceso</a>
+            <a href="#contacto" class="block py-2 text-slate-300 hover:text-cyan-400 font-medium">Contacto</a>
+            <div class="pt-2">
+                <a href="#contacto" class="block w-full text-center py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-slate-950 font-semibold text-sm">
+                    Iniciar Proyecto
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 pt-20">
+
+        <!-- 2. HERO SECTION (Dos columnas para PC) -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                
+                <!-- Columna Izquierda: Propuesta de Valor -->
+                <div class="lg:col-span-6 space-y-8">
+                    <!-- Badge sutil -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs font-medium text-cyan-400 shadow-inner">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+                        </span>
+                        <span>Ingeniería & Desarrollo a Medida</span>
+                    </div>
+
+                    <!-- Titular Potente -->
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.35rem] text-white leading-[1.12] tracking-tight">
+                        Impulsamos tu infraestructura digital con <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500">software de alto rendimiento</span>
+                    </h1>
+
+                    <!-- Subtítulo Claro -->
+                    <p class="text-base sm:text-lg text-slate-400 leading-relaxed max-w-xl">
+                        Diseñamos plataformas web escalables, automatizamos flujos operativos críticos y blindamos entornos TI empresariales con arquitecturas cloud de última generación.
+                    </p>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#contacto" class="px-7 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-semibold text-sm sm:text-base shadow-xl shadow-cyan-500/20 hover:shadow-cyan-400/35 transition-all flex items-center gap-2.5">
+                            <span>Cotizar Solución</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                        <a href="#servicios" class="px-7 py-3.5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-slate-600 text-white font-medium text-sm sm:text-base transition-all">
+                            Ver Servicios
+                        </a>
+                    </div>
+
+                    <!-- Stack tecnológico sutil -->
+                    <div class="pt-4 border-t border-slate-800/70 flex items-center gap-6 text-xs text-slate-500 font-medium">
+                        <span>ARQUITECTURA CLOUD-NATIVE</span>
+                        <span class="w-1 h-1 rounded-full bg-slate-700"></span>
+                        <span>DESPLIEGUE CONTINUO CI/CD</span>
+                    </div>
+                </div>
+
+                <!-- Columna Derecha: Panel Visual Interactivo Dashboard / Terminal -->
+                <div class="lg:col-span-6 relative">
+                    <!-- Resplandor detrás del panel -->
+                    <div class="absolute -inset-2 bg-gradient-to-tr from-cyan-500/20 via-blue-600/15 to-transparent rounded-3xl blur-2xl"></div>
+
+                    <!-- Contenedor Principal del Dashboard -->
+                    <div class="relative rounded-2xl bg-slate-900/85 backdrop-blur-xl border border-slate-800 shadow-2xl overflow-hidden">
+                        
+                        <!-- Barra Superior Estilo Terminal / Sistema -->
+                        <div class="px-5 py-3.5 bg-slate-950/80 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                <span class="w-3 h-3 rounded-full bg-cyan-500/80"></span>
+                                <span class="ml-2 text-xs font-mono text-slate-400">infotech-core-cluster // prod-us-east</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-medium">
+                                    OPERATIONAL
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Cuerpo del Panel Interactivo -->
+                        <div class="p-6 space-y-6">
+                            
+                            <!-- Fila de Métricas en Tiempo Real -->
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-500/40 transition-colors">
+                                    <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+                                        <span>Uptime SLA</span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                                    </div>
+                                    <div id="metric-uptime" class="font-display font-bold text-xl sm:text-2xl text-white">99.98%</div>
+                                    <div class="text-[11px] text-emerald-400 mt-1 font-mono">+0.02% vs objetivo</div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-500/40 transition-colors">
+                                    <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+                                        <span>Latencia Edge</span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                                    </div>
+                                    <div id="metric-latency" class="font-display font-bold text-xl sm:text-2xl text-cyan-400">14ms</div>
+                                    <div class="text-[11px] text-slate-400 mt-1 font-mono">Global CDN activo</div>
+                                </div>
+
+                                <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90 hover:border-cyan-500/40 transition-colors">
+                                    <div class="text-xs text-slate-400 mb-1 flex items-center justify-between">
+                                        <span>Nodos Activos</span>
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                                    </div>
+                                    <div id="metric-nodes" class="font-display font-bold text-xl sm:text-2xl text-white">24 / 24</div>
+                                    <div class="text-[11px] text-blue-400 mt-1 font-mono">Auto-scaling listo</div>
+                                </div>
+                            </div>
+
+                            <!-- Visualización de Tráfico / Throughput Interactivo -->
+                            <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800/90">
+                                <div class="flex items-center justify-between mb-3">
+                                    <div>
+                                        <h3 class="text-xs font-semibold text-slate-300 uppercase tracking-wider">Rendimiento de API & Microservicios</h3>
+                                        <p class="text-[11px] text-slate-500">Peticiones procesadas por segundo (req/s)</p>
+                                    </div>
+                                    <button id="simulate-load-btn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-cyan-400 transition-colors">
+                                        Simular Carga
+                                    </button>
+                                </div>
+                                
+                                <!-- Barras de telemetría animadas -->
+                                <div id="telemetry-bars" class="h-24 flex items-end gap-2 pt-2">
+                                    <div class="flex-1 bg-cyan-500/20 border-t-2 border-cyan-400 rounded-t-sm h-[45%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/20 border-t-2 border-cyan-400 rounded-t-sm h-[62%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/20 border-t-2 border-cyan-400 rounded-t-sm h-[54%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-blue-500/25 border-t-2 border-blue-400 rounded-t-sm h-[78%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/20 border-t-2 border-cyan-400 rounded-t-sm h-[68%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/30 border-t-2 border-cyan-300 rounded-t-sm h-[88%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-blue-500/25 border-t-2 border-blue-400 rounded-t-sm h-[72%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/20 border-t-2 border-cyan-400 rounded-t-sm h-[60%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/35 border-t-2 border-cyan-300 rounded-t-sm h-[94%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-blue-500/30 border-t-2 border-blue-400 rounded-t-sm h-[82%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/25 border-t-2 border-cyan-400 rounded-t-sm h-[75%] transition-all duration-500"></div>
+                                    <div class="flex-1 bg-cyan-500/40 border-t-2 border-cyan-300 rounded-t-sm h-[91%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <!-- Terminal de Despliegues Recientes -->
+                            <div class="rounded-xl bg-slate-950 border border-slate-800/90 p-4 font-mono text-xs space-y-2">
+                                <div class="flex items-center justify-between text-slate-400">
+                                    <span class="text-cyan-400">$ deploy --env=production --verify</span>
+                                    <span class="text-[11px] text-slate-500">v4.12.0</span>
+                                </div>
+                                <div class="text-slate-300 flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                    <span>Pipeline CI/CD completado en 18.4s</span>
+                                </div>
+                                <div class="text-slate-400 flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                                    <span>Certificados TLS 1.3 & Firewall WAF verificados</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tarjeta Flotante Glassmorphism Inferior Izquierda -->
+                    <div class="hidden sm:flex items-center gap-3.5 px-4 py-3 rounded-2xl bg-slate-900/80 backdrop-blur-xl border border-slate-700/80 shadow-xl absolute -bottom-5 -left-6">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xs font-semibold text-white">Despliegue Zero-Downtime</div>
+                            <div class="text-[11px] text-slate-400">Automatización continua en nube</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. BARRA DE MÉTRICAS / CONFIANZA (4 Columnas) -->
+        <section id="soluciones" class="border-y border-slate-800/80 bg-slate-900/40 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+                    <div class="space-y-1 border-l-2 border-cyan-500 pl-4">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">+120</div>
+                        <div class="text-sm font-medium text-slate-400">Proyectos desplegados</div>
+                    </div>
+                    <div class="space-y-1 border-l-2 border-blue-500 pl-4">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">99.9%</div>
+                        <div class="text-sm font-medium text-slate-400">Disponibilidad garantizada</div>
+                    </div>
+                    <div class="space-y-1 border-l-2 border-cyan-500 pl-4">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">24/7</div>
+                        <div class="text-sm font-medium text-slate-400">Soporte y monitoreo TI</div>
+                    </div>
+                    <div class="space-y-1 border-l-2 border-blue-500 pl-4">
+                        <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">100%</div>
+                        <div class="text-sm font-medium text-slate-400">Stack moderno y escalable</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. SECCIÓN DE SERVICIOS (Grid de 3 columnas para PC) -->
+        <section id="servicios" class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-28">
+            <div class="max-w-2xl mb-16">
+                <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Capacidades Técnicas</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3 tracking-tight">
+                    Soluciones tecnológicas diseñadas para escalar sin fricción
+                </h2>
+                <p class="text-slate-400 mt-4 text-base leading-relaxed">
+                    Combinamos ingeniería de software limpia con infraestructura resiliente para resolver desafíos operativos complejos.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta 1: Desarrollo Web & Cloud -->
+                <article class="group relative rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 p-8 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-cyan-500/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:bg-cyan-500/20 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                            Desarrollo Web & Cloud
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Aplicaciones full-stack de alto rendimiento, APIs REST/GraphQL escalables y arquitecturas serverless con despliegue continuo en la nube.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 pt-5 border-t border-slate-800/80 text-xs font-medium text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Plataformas SaaS y Portales Corporativos
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Microservicios y APIs de baja latencia
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Pipelines CI/CD en Vercel, AWS y Docker
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Tarjeta 2: Automatización de Procesos -->
+                <article class="group relative rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-blue-500/50 p-8 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-blue-500/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-6 group-hover:bg-blue-500/20 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-blue-300 transition-colors">
+                            Automatización de Procesos
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Integraciones entre sistemas ERP/CRM, bots empresariales, dashboards de analítica en tiempo real y flujos inteligentes sin intervención manual.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 pt-5 border-t border-slate-800/80 text-xs font-medium text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            Integración de Webhooks y APIs de terceros
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            Dashboards ejecutivos y ETL automatizado
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                            Bots operativos y flujos con IA aplicada
+                        </li>
+                    </ul>
+                </article>
+
+                <!-- Tarjeta 3: Infraestructura & Soporte TI -->
+                <article class="group relative rounded-2xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 p-8 transition-all duration-300 hover:-translate-y-1 shadow-lg hover:shadow-cyan-500/10 flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-6 group-hover:bg-cyan-500/20 transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-white mb-3 group-hover:text-cyan-300 transition-colors">
+                            Infraestructura & Soporte TI
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                            Administración de servidores Linux/Windows, arquitectura de redes corporativas, mantenimiento preventivo y protocolos de ciberseguridad.
+                        </p>
+                    </div>
+                    <ul class="space-y-2.5 pt-5 border-t border-slate-800/80 text-xs font-medium text-slate-300">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Hardening de servidores Linux & Windows Server
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Respaldos automatizados y recuperación ante fallos
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                            Auditoría de redes, VPN y ciberseguridad
+                        </li>
+                    </ul>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- 5. SECCIÓN "CÓMO TRABAJAMOS" (3 pasos horizontales conectados para desktop) -->
+        <section id="proceso" class="border-y border-slate-800/80 bg-slate-900/30">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24">
+                <div class="text-center max-w-2xl mx-auto mb-16">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-cyan-400">Metodología Ágil</span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3 tracking-tight">
+                        Cómo ejecutamos cada proyecto
+                    </h2>
+                    <p class="text-slate-400 mt-3 text-base">
+                        Un flujo de trabajo estructurado, transparente y orientado a resultados medibles desde el primer día.
+                    </p>
+                </div>
+
+                <!-- Contenedor de 3 pasos con línea conectora en desktop -->
+                <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-8">
+                    
+                    <!-- Línea conectora horizontal (solo visible en lg+) -->
+                    <div class="hidden lg:block absolute top-10 left-[16%] right-[16%] h-[1px] bg-gradient-to-r from-cyan-500/40 via-blue-500/60 to-cyan-500/40 z-0"></div>
+
+                    <!-- Paso 01 -->
+                    <div class="relative z-10 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-cyan-500/40 shadow-lg shadow-cyan-500/10 flex items-center justify-center font-display font-extrabold text-xl text-cyan-400 mb-6">
+                            01
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2.5">Diagnóstico Técnico</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Auditamos tu infraestructura actual, detectamos cuellos de botella y definimos los requerimientos funcionales y de seguridad.
+                        </p>
+                    </div>
+
+                    <!-- Paso 02 -->
+                    <div class="relative z-10 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-blue-500/40 shadow-lg shadow-blue-500/10 flex items-center justify-center font-display font-extrabold text-xl text-blue-400 mb-6">
+                            02
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2.5">Arquitectura y Desarrollo</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Construimos la solución con código modular, pruebas automatizadas y entregas iterativas semanales con acceso a entorno staging.
+                        </p>
+                    </div>
+
+                    <!-- Paso 03 -->
+                    <div class="relative z-10 flex flex-col items-center text-center p-6 rounded-2xl bg-slate-900/70 border border-slate-800">
+                        <div class="w-16 h-16 rounded-2xl bg-slate-950 border border-cyan-500/40 shadow-lg shadow-cyan-500/10 flex items-center justify-center font-display font-extrabold text-xl text-cyan-400 mb-6">
+                            03
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-white mb-2.5">Despliegue y Escalado</h3>
+                        <p class="text-sm text-slate-400 leading-relaxed">
+                            Lanzamos a producción con cero tiempo de inactividad, configuramos telemetría continua y brindamos soporte evolutivo 24/7.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SECCIÓN DE CONTACTO / CTA FINAL (Tarjeta ancha horizontal) -->
+        <section id="contacto" class="max-w-7xl mx-auto px-6 lg:px-8 py-24 lg:py-28">
+            <div class="relative rounded-3xl bg-slate-900/80 border border-slate-800 overflow-hidden shadow-2xl">
+                <!-- Acento superior degradado -->
+                <div class="h-1 w-full bg-gradient-to-r from-cyan-400 via-blue-500 to-cyan-400"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    
+                    <!-- Columna Izquierda: Información Directa -->
+                    <div class="lg:col-span-5 p-8 sm:p-12 bg-slate-950/60 border-b lg:border-b-0 lg:border-r border-slate-800 flex flex-col justify-between space-y-10">
+                        <div class="space-y-4">
+                            <span class="inline-block px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-xs font-semibold text-cyan-400">
+                                Hablemos de tu proyecto
+                            </span>
+                            <h2 class="font-display font-bold text-3xl text-white tracking-tight">
+                                ¿Listo para modernizar tu operación digital?
+                            </h2>
+                            <p class="text-sm text-slate-400 leading-relaxed">
+                                Completa el formulario y un arquitecto de soluciones de InfoTech analizará tu caso para enviarte una propuesta técnica en menos de 24 horas hábiles.
+                            </p>
+                        </div>
+
+                        <div class="space-y-5 text-sm">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Correo Corporativo</div>
+                                    <div class="text-slate-400">proyectos@infotech.cl</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Horario de Atención</div>
+                                    <div class="text-slate-400">Lunes a Viernes, 09:00 – 18:30 hrs (Soporte NOC 24/7)</div>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-cyan-400 shrink-0">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold text-white">Ubicación</div>
+                                    <div class="text-slate-400">Distrito Financiero, Santiago — Operación Remota Global</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Formulario Funcional -->
+                    <div class="lg:col-span-7 p-8 sm:p-12">
+                        <form id="contact-form" class="space-y-5" novalidate>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nombre Completo *</label>
+                                    <input type="text" id="nombre" name="nombre" required placeholder="Ej. Carlos Mendoza"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="empresa" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Empresa / Organización</label>
+                                    <input type="text" id="empresa" name="empresa" placeholder="Ej. Grupo Logístico Sur"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="correo" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Correo Corporativo *</label>
+                                    <input type="email" id="correo" name="correo" required placeholder="nombre@empresa.com"
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                                </div>
+                                <div>
+                                    <label for="servicio" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Servicio de Interés *</label>
+                                    <select id="servicio" name="servicio" required
+                                        class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors">
+                                        <option value="" disabled selected>Selecciona una solución</option>
+                                        <option value="desarrollo-web">Desarrollo Web & Cloud</option>
+                                        <option value="automatizacion">Automatización de Procesos</option>
+                                        <option value="infraestructura">Infraestructura & Soporte TI</option>
+                                        <option value="consultoria">Consultoría Integral / Otro</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="mensaje" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Detalles del Proyecto *</label>
+                                <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Describe brevemente tus objetivos técnicos, plazos estimados o requerimientos..."
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-800 text-white placeholder-slate-600 text-sm focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500 transition-colors resize-none"></textarea>
+                            </div>
+
+                            <!-- Contenedor de mensajes de validación / éxito -->
+                            <div id="form-feedback" class="hidden rounded-xl p-4 text-sm font-medium"></div>
+
+                            <div class="pt-2">
+                                <button type="submit" id="submit-btn"
+                                    class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-semibold text-sm shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all flex items-center justify-center gap-2.5">
+                                    <span>Enviar Solicitud Técnica</span>
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. FOOTER LIMPIO EN 3 COLUMNAS -->
+    <footer class="border-t border-slate-800/80 bg-slate-950 relative z-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-slate-800/80">
+                
+                <!-- Columna 1: Marca y Descripción -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 p-[1px]">
+                            <div class="w-full h-full bg-slate-950 rounded-[11px] flex items-center justify-center">
+                                <svg class="w-4 h-4 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                    <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                                    <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                                    <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-white">
+                            Info<span class="text-cyan-400">Tech</span>
+                        </span>
+                    </a>
+                    <p class="text-sm text-slate-400 leading-relaxed max-w-xs">
+                        Ingeniería de software, automatización empresarial e infraestructura cloud de alta disponibilidad para organizaciones modernas.
+                    </p>
+                </div>
+
+                <!-- Columna 2: Enlaces Rápidos -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Navegación</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#" class="hover:text-cyan-400 transition-colors">Inicio</a></li>
+                        <li><a href="#servicios" class="hover:text-cyan-400 transition-colors">Servicios</a></li>
+                        <li><a href="#soluciones" class="hover:text-cyan-400 transition-colors">Métricas & SLA</a></li>
+                        <li><a href="#proceso" class="hover:text-cyan-400 transition-colors">Cómo Trabajamos</a></li>
+                        <li><a href="#contacto" class="hover:text-cyan-400 transition-colors">Iniciar Proyecto</a></li>
+                    </ul>
+                </div>
+
+                <!-- Columna 3: Servicios -->
+                <div>
+                    <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Especialidades</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li><a href="#servicios" class="hover:text-cyan-400 transition-colors">Desarrollo Web & Cloud</a></li>
+                        <li><a href="#servicios" class="hover:text-cyan-400 transition-colors">Automatización de Procesos</a></li>
+                        <li><a href="#servicios" class="hover:text-cyan-400 transition-colors">Infraestructura & Soporte TI</a></li>
+                        <li><a href="#servicios" class="hover:text-cyan-400 transition-colors">Arquitectura API & Microservicios</a></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Barra Inferior Copyright -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> InfoTech Soluciones Digitales. Todos los derechos reservados.</p>
+                <div class="flex items-center gap-6">
+                    <span class="flex items-center gap-2 text-slate-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        Todos los sistemas operativos
+                    </span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lógica Interactiva Modular -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Año dinámico en el footer
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. Toggle menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+
+                // Cerrar menú al hacer clic en un enlace
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+            }
+
+            // 3. Simulación interactiva de métricas en el Hero Dashboard
+            const simulateBtn = document.getElementById('simulate-load-btn');
+            const barsContainer = document.getElementById('telemetry-bars');
+            const latencyEl = document.getElementById('metric-latency');
+            const uptimeEl = document.getElementById('metric-uptime');
+
+            if (simulateBtn && barsContainer && latencyEl && uptimeEl) {
+                simulateBtn.addEventListener('click', () => {
+                    const bars = barsContainer.querySelectorAll('div');
+                    bars.forEach(bar => {
+                        const randomHeight = Math.floor(Math.random() * 65) + 30; // entre 30% y 95%
+                        bar.style.height = `${randomHeight}%`;
+                    });
+
+                    const randomLatency = Math.floor(Math.random() * 8) + 11; // entre 11ms y 18ms
+                    latencyEl.textContent = `${randomLatency}ms`;
+                    uptimeEl.textContent = '99.99%';
+                });
+            }
+
+            // 4. Validación y envío simulado del formulario de contacto
+            const contactForm = document.getElementById('contact-form');
+            const feedbackEl = document.getElementById('form-feedback');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (contactForm && feedbackEl && submitBtn) {
+                contactForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+
+                    const nombre = document.getElementById('nombre').value.trim();
+                    const correo = document.getElementById('correo').value.trim();
+                    const servicio = document.getElementById('servicio').value;
+                    const mensaje = document.getElementById('mensaje').value.trim();
+
+                    // Validación básica
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!nombre || !correo || !servicio || !mensaje) {
+                        showFeedback('Por favor completa todos los campos obligatorios marcados con *.', 'error');
+                        return;
+                    }
+
+                    if (!emailRegex.test(correo)) {
+                        showFeedback('Por favor ingresa un correo electrónico corporativo válido.', 'error');
+                        return;
+                    }
+
+                    // Estado de carga simulado
+                    const originalBtnHTML = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('opacity-75', 'cursor-not-allowed');
+                    submitBtn.innerHTML = `
+                        <svg class="animate-spin h-4 w-4 text-slate-950" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>Procesando solicitud...</span>
+                    `;
+
+                    setTimeout(() => {
+                        showFeedback(`Gracias, ${nombre}. Hemos recibido tu solicitud correctamente. Nuestro equipo técnico te contactará a ${correo} a la brevedad.`, 'success');
+                        contactForm.reset();
+                        submitBtn.disabled = false;
+                        submitBtn.classList.remove('opacity-75', 'cursor-not-allowed');
+                        submitBtn.innerHTML = originalBtnHTML;
+                    }, 900);
+                });
+            }
+
+            function showFeedback(message, type) {
+                feedbackEl.classList.remove('hidden', 'bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300', 'bg-emerald-500/10', 'border-emerald-500/30', 'text-emerald-300');
+                
+                if (type === 'error') {
+                    feedbackEl.classList.add('bg-red-500/10', 'border', 'border-red-500/30', 'text-red-300');
+                } else {
+                    feedbackEl.classList.add('bg-emerald-500/10', 'border', 'border-emerald-500/30', 'text-emerald-300');
+                }
+                
+                feedbackEl.textContent = message;
+            }
+        });
+    </script>
+</body>
+</html>
